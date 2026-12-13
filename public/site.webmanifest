@@ -1,0 +1,16 @@
+{
+  "name": "STROMAS | Integrated Services & Solutions",
+  "short_name": "STROMAS",
+  "description": "STROMAS brings together healthcare benefits, agricultural consulting, educational consulting, general supplies, direct advertising and digital marketing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1f3a",
+  "icons": [
+    {
+      "src": "/stromas-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
