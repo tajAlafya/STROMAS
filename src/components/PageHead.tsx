@@ -10,6 +10,8 @@ type PageHeadProps = {
   extraSchema?: Record<string, unknown>
 }
 
+const SITE_BASE_URL = 'https://stromas.pages.dev/'
+
 function PageHead({
   title,
   description,
@@ -19,10 +21,8 @@ function PageHead({
   extraSchema,
 }: PageHeadProps) {
   const { language, t } = useSitePreferences()
-  const rawSiteUrl = (import.meta.env.VITE_RESOLVED_SITE_URL || import.meta.env.VITE_SITE_URL || 'https://stromas.pages.dev').replace(/\/+$/, '')
-  const siteUrl = rawSiteUrl && !rawSiteUrl.includes('your-domain.example') ? rawSiteUrl : ''
-  const siteBaseUrl = siteUrl ? `${siteUrl}${import.meta.env.BASE_URL}` : undefined
-  const canonicalUrl = !noindex && siteBaseUrl
+  const siteBaseUrl = SITE_BASE_URL
+  const canonicalUrl = !noindex
     ? `${siteBaseUrl}${canonicalPath.replace(/^\/+/, '')}`
     : undefined
 

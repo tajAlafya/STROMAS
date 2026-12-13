@@ -1,104 +1,66 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const verificationToken = env.VITE_GOOGLE_SITE_VERIFICATION?.trim() || 'CymYPuhotPTCxpUXN-sQXcXKeWCVWKbc-fTucjkJElI'
-  const rawSiteUrl = (env.VITE_SITE_URL || env.CF_PAGES_URL || 'https://stromas.pages.dev').trim().replace(/\/+$/, '')
-  const basePath = env.VITE_BASE_PATH || '/'
-  let siteOrigin: string | undefined
+const SITE_BASE_URL = 'https://stromas.pages.dev/'
+const GOOGLE_SITE_VERIFICATION = 'CymYPuhotPTCxpUXN-sQXcXKeWCVWKbc-fTucjkJElI'
 
-  if (!basePath.startsWith('/') || !basePath.endsWith('/') || basePath.includes('..') || /[?#]/.test(basePath)) {
-    throw new Error('VITE_BASE_PATH must be an absolute path ending with a slash, for example /')
-  }
+const canonicalTags = [
+  `<link rel="canonical" href="${SITE_BASE_URL}" data-rh="true" />`,
+  `<meta property="og:url" content="${SITE_BASE_URL}" data-rh="true" />`,
+  `<meta property="og:image" content="${SITE_BASE_URL}stromas-mark.svg" data-rh="true" />`,
+  `<meta name="twitter:image" content="${SITE_BASE_URL}stromas-mark.svg" data-rh="true" />`,
+].join('\n    ')
 
-  if (rawSiteUrl && !rawSiteUrl.includes('your-domain.example')) {
-    const parsedUrl = new URL(rawSiteUrl)
-    if (
-      parsedUrl.protocol !== 'https:'
-      || parsedUrl.pathname !== '/'
-      || parsedUrl.search
-      || parsedUrl.hash
-      || parsedUrl.username
-      || parsedUrl.password
-    ) {
-      throw new Error('VITE_SITE_URL must be an HTTPS origin, for example https://example.com')
-    }
-    siteOrigin = parsedUrl.origin
-  }
-
-  const siteBaseUrl = siteOrigin ? `${siteOrigin}${basePath}` : undefined
-  const verificationTag = verificationToken
-    ? `<meta name="google-site-verification" content="${verificationToken
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')}" />`
-    : ''
-
-  const canonicalTags = siteBaseUrl
-    ? [
-        `<link rel="canonical" href="${siteBaseUrl}" data-rh="true" />`,
-        `<meta property="og:url" content="${siteBaseUrl}" data-rh="true" />`,
-        `<meta property="og:image" content="${siteBaseUrl}stromas-mark.svg" data-rh="true" />`,
-        `<meta name="twitter:image" content="${siteBaseUrl}stromas-mark.svg" data-rh="true" />`,
-      ].join('\n    ')
-    : ''
-
-  // Static JSON-LD in initial HTML so Googlebot reads the WebSite name ("STROMAS") immediately
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': siteBaseUrl ? `${siteBaseUrl}#website` : '#website',
-        name: 'STROMAS',
-        alternateName: ['STROMAS Integrated Services & Solutions', 'ستروماس'],
-        url: siteBaseUrl,
-        inLanguage: ['en', 'ar'],
-        publisher: {
-          '@id': siteBaseUrl ? `${siteBaseUrl}#organization` : '#organization',
-        },
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_BASE_URL}#website`,
+      name: 'STROMAS',
+      alternateName: ['STROMAS Integrated Services & Solutions', 'ستروماس'],
+      url: SITE_BASE_URL,
+      inLanguage: ['en', 'ar'],
+      publisher: {
+        '@id': `${SITE_BASE_URL}#organization`,
       },
-      {
-        '@type': 'Organization',
-        '@id': siteBaseUrl ? `${siteBaseUrl}#organization` : '#organization',
-        name: 'STROMAS',
-        alternateName: 'STROMAS Integrated Services & Solutions',
-        url: siteBaseUrl,
-        logo: siteBaseUrl ? `${siteBaseUrl}stromas-mark.svg` : undefined,
-        description: 'STROMAS provides services across healthcare benefits, consulting, supplies, advertising and digital marketing.',
-        email: 'stromas.official@gmail.com',
-        contactPoint: {
-          '@type': 'ContactPoint',
-          email: 'stromas.official@gmail.com',
-          contactType: 'customer service',
-          availableLanguage: ['English', 'Arabic'],
-        },
-      },
-    ],
-  }
-
-  const structuredDataTag = `<script type="application/ld+json" data-rh="true">${JSON.stringify(structuredData)}</script>`
-
-  return {
-    base: basePath,
-    define: {
-      'import.meta.env.VITE_RESOLVED_SITE_URL': JSON.stringify(siteOrigin ?? ''),
     },
-    plugins: [
-      react(),
-      tailwindcss(),
-      {
-        name: 'stromas-seo-html-transform',
-        transformIndexHtml(html) {
-          return html
-            .replace('<!-- GOOGLE_SITE_VERIFICATION -->', verificationTag)
-            .replace('<!-- SITE_CANONICAL -->', canonicalTags)
-            .replace('<!-- SITE_STRUCTURED_DATA -->', structuredDataTag)
-        },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_BASE_URL}#organization`,
+      name: 'STROMAS',
+      alternateName: 'STROMAS Integrated Services & Solutions',
+      url: SITE_BASE_URL,
+      logo: `${SITE_BASE_URL}stromas-mark.svg`,
+      description: 'STROMAS provides services across healthcare benefits, consulting, supplies, advertising and digital marketing.',
+      email: 'stromas.official@gmail.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'stromas.official@gmail.com',
+        contactType: 'customer service',
+        availableLanguage: ['English', 'Arabic'],
       },
-    ],
-  }
+    },
+  ],
+}
+
+const verificationTag = `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}" />`
+const structuredDataTag = `<script type="application/ld+json" data-rh="true">${JSON.stringify(structuredData)}</script>`
+
+export default defineConfig({
+  base: '/',
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: 'stromas-seo-html-transform',
+      transformIndexHtml(html) {
+        return html
+          .replace('<!-- GOOGLE_SITE_VERIFICATION -->', verificationTag)
+          .replace('<!-- SITE_CANONICAL -->', canonicalTags)
+          .replace('<!-- SITE_STRUCTURED_DATA -->', structuredDataTag)
+      },
+    },
+  ],
 })
