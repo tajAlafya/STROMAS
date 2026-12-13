@@ -25,7 +25,7 @@ for (const file of envFiles) {
   }
 }
 
-const configuredUrl = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || '').trim().replace(/\/+$/, '')
+const configuredUrl = (process.env.VITE_SITE_URL || process.env.CF_PAGES_URL || 'https://stromas.pages.dev').trim().replace(/\/+$/, '')
 const basePath = process.env.VITE_BASE_PATH || '/'
 let siteUrl
 

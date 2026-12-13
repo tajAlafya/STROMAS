@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "name": "STROMAS",
+  "description": "Integrated Services & Solutions across healthcare benefits, agricultural consulting, educational consulting, general supplies, direct advertising, and digital marketing.",
+  "url": "https://stromas.pages.dev/",
+  "contact": {
+    "email": "stromas.official@gmail.com"
+  },
+  "documentation": "https://stromas.pages.dev/llms.txt",
+  "sitemap": "https://stromas.pages.dev/sitemap.xml",
+  "resources": [
+    {
+      "name": "Home",
+      "url": "https://stromas.pages.dev/",
+      "type": "webpage",
+      "description": "STROMAS brand overview, six service pillars, and FAQs."
+    },
+    {
+      "name": "Our Services",
+      "url": "https://stromas.pages.dev/services",
+      "type": "webpage",
+      "description": "Filterable catalog of STROMAS services and Taj Alafya Card details."
+    },
+    {
+      "name": "About Us",
+      "url": "https://stromas.pages.dev/about",
+      "type": "webpage",
+      "description": "Company overview and service approach."
+    },
+    {
+      "name": "Contact Us",
+      "url": "https://stromas.pages.dev/contact",
+      "type": "webpage",
+      "description": "Official email contact and enquiry composer."
+    },
+    {
+      "name": "Privacy Policy",
+      "url": "https://stromas.pages.dev/privacy-policy",
+      "type": "webpage",
+      "description": "Privacy practices for the STROMAS website."
+    },
+    {
+      "name": "Taj Alafya Card Portal",
+      "url": "https://tajalafya.vercel.app/",
+      "type": "external_service",
+      "description": "Healthcare discount card portal."
+    }
+  ]
+}

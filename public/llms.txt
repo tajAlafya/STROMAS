@@ -1,0 +1,27 @@
+# STROMAS
+
+> STROMAS — Integrated Services & Solutions. A multi-service business bringing together healthcare discount benefits, agricultural consulting, educational consulting, general supplies, direct advertising, and digital marketing.
+
+Official email: stromas.official@gmail.com
+
+## Pages
+
+- [Home](https://stromas.pages.dev/): Brand overview, six integrated service pillars, and frequently asked questions.
+- [Our Services](https://stromas.pages.dev/services): Full catalog of STROMAS services and the Al Afia Card spotlight.
+- [About Us](https://stromas.pages.dev/about): Company overview and three-step service approach (Understand, Coordinate, Deliver).
+- [Contact Us](https://stromas.pages.dev/contact): Official email contact and enquiry preparation form.
+- [Privacy Policy](https://stromas.pages.dev/privacy-policy): Website privacy practices and data handling notice.
+
+## Services
+
+- [Taj Alafya Card](https://tajalafya.vercel.app/): Healthcare discount card providing access to offers and discounts at participating medical and treatment providers, subject to each provider's terms.
+- [Agricultural Consulting](https://stromas.pages.dev/services): Introductory agricultural advisory support.
+- [Educational Consulting](https://stromas.pages.dev/services): Introductory educational advisory support for individuals and organizations.
+- [General Supplies](https://stromas.pages.dev/services): General supplies and procurement support for organizations and businesses.
+- [Direct Advertising](https://stromas.pages.dev/services): Direct advertising services for approved communication objectives.
+- [Digital Marketing](https://stromas.pages.dev/services): Digital marketing support for approved campaigns and communication needs.
+
+## Machine-Readable Resources
+
+- [Sitemap](https://stromas.pages.dev/sitemap.xml): XML sitemap of all public pages.
+- [ARD Manifest](https://stromas.pages.dev/.well-known/ard.json): Agentic Resource Discovery manifest.

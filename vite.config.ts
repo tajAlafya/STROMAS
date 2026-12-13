@@ -5,7 +5,7 @@ import { defineConfig, loadEnv } from 'vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const verificationToken = env.VITE_GOOGLE_SITE_VERIFICATION?.trim()
-  const rawSiteUrl = (env.VITE_SITE_URL || env.CF_PAGES_URL || '').trim().replace(/\/+$/, '')
+  const rawSiteUrl = (env.VITE_SITE_URL || env.CF_PAGES_URL || 'https://stromas.pages.dev').trim().replace(/\/+$/, '')
   const basePath = env.VITE_BASE_PATH || '/'
   let siteOrigin: string | undefined
 

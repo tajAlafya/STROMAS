@@ -19,7 +19,7 @@ function PageHead({
   extraSchema,
 }: PageHeadProps) {
   const { language, t } = useSitePreferences()
-  const rawSiteUrl = (import.meta.env.VITE_RESOLVED_SITE_URL || import.meta.env.VITE_SITE_URL || '').replace(/\/+$/, '')
+  const rawSiteUrl = (import.meta.env.VITE_RESOLVED_SITE_URL || import.meta.env.VITE_SITE_URL || 'https://stromas.pages.dev').replace(/\/+$/, '')
   const siteUrl = rawSiteUrl && !rawSiteUrl.includes('your-domain.example') ? rawSiteUrl : ''
   const siteBaseUrl = siteUrl ? `${siteUrl}${import.meta.env.BASE_URL}` : undefined
   const canonicalUrl = !noindex && siteBaseUrl
